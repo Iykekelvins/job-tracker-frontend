@@ -79,12 +79,12 @@ export const authAPI = {
 // Application endpoints
 export const applicationAPI = {
 	getAll: () =>
-		fetcher<{ applications: any[] }>('/applications', {
+		fetcher<{ data: any[] }>('/applications', {
 			method: 'GET',
 		}),
 
 	getById: (id: string) =>
-		fetcher<{ application: any }>(`/applications/${id}`, {
+		fetcher<{ data: any }>(`/applications/${id}`, {
 			method: 'GET',
 		}),
 
@@ -103,7 +103,7 @@ export const applicationAPI = {
 		}),
 
 	update: (id: string, data: Partial<any>) =>
-		fetcher<{ application: any }>(`/applications/${id}`, {
+		fetcher<{ data: any }>(`/applications/${id}`, {
 			method: 'PUT',
 			body: JSON.stringify(data),
 		}),
