@@ -28,10 +28,10 @@ async function fetcher<T>(url: string, options: FetchOptions = {}): Promise<T> {
 		headers,
 	});
 
-	// If unauthorized, clear auth state
-	if (response.status === 401) {
-		useAuthStore.getState().logout();
-	}
+	// // If unauthorized, clear auth state
+	// if (response.status === 401) {
+	// 	useAuthStore.getState().logout();
+	// }
 
 	if (!response.ok) {
 		const data = await response.json().catch(() => ({}));

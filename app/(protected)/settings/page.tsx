@@ -3,12 +3,14 @@
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { useLogout } from '@/hooks/useAuthQueries';
-import { User, LogOut } from 'lucide-react';
+import { User, LogOut, MenuIcon } from 'lucide-react';
+import { useSidebarStore } from '@/store/sidebarStore';
 
 export default function SettingsPage() {
 	const router = useRouter();
 	const user = useAuthStore((state) => state.user);
 	const { mutate: logout } = useLogout();
+	const toggleSidebar = useSidebarStore((state) => state.toggleSidebar);
 
 	const handleLogout = () => {
 		logout(undefined, {
@@ -22,7 +24,12 @@ export default function SettingsPage() {
 		<div className='flex-1 flex flex-col'>
 			{/* Header */}
 			<div className='bg-slate-900 border-b border-slate-800 px-8 py-6'>
-				<h1 className='text-3xl font-bold text-white mb-2'>Settings</h1>
+				<h1 className='text-3xl font-bold text-white mb-2 flex items-center gap-2'>
+					<button className='md:hidden' onClick={toggleSidebar}>
+						<MenuIcon />
+					</button>
+					Settings
+				</h1>
 				<p className='text-slate-400'>Manage your account settings</p>
 			</div>
 
